@@ -1,311 +1,458 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>门店信息 - 优化版</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4f5f7">
+<meta name="description" content="力源体育旗下门店信息：烟台李宁、中国乔丹、斯凯奇门店地址与电话，一键拨打，共 9 家门店。">
+<title>力源体育门店信息 · 地址与电话</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#f4f5f7;--card:#fff;--ink:#14161a;--muted:#6a7280;--line:#e6e8ec;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 10px 30px -20px rgba(16,24,40,.4);
+  --radius:16px;--accent:#e1251b;
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+a{color:inherit}
 
-    <!-- 新增：Google Fonts 和 Font Awesome -->
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+/* ---------- hero ---------- */
+.hero{padding:56px 0 28px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-80px;top:-120px;width:340px;height:340px;border-radius:50%;
+  background:radial-gradient(circle,rgba(225,37,27,.10),rgba(225,37,27,0) 68%);pointer-events:none}
+.eyebrow{margin:0 0 12px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+h1{margin:0 0 12px;font-size:clamp(27px,4.2vw,42px);line-height:1.15;letter-spacing:-.015em;font-weight:750}
+.lede{margin:0;max-width:44em;font-size:15px;color:var(--muted)}
+.stats{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+.stat{display:inline-flex;align-items:center;gap:7px;padding:8px 15px;border-radius:999px;
+  background:var(--card);border:1px solid var(--line);font-size:13px;color:var(--muted);box-shadow:0 1px 2px rgba(16,24,40,.03)}
+.stat b{font-size:15px;color:var(--ink);font-variant-numeric:tabular-nums}
+.stat.office a{font-weight:650;color:var(--ink);text-decoration:none;font-variant-numeric:tabular-nums}
 
-    <style>
-        /* 修改：使用Roboto字体 + 新增动画 */
-        body {
-            font-family: 'Roboto', Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: #f4f4f4;
-            text-align: center;
-        }
+/* ---------- sticky toolbar ---------- */
+.toolbar{position:sticky;top:0;z-index:40;border-bottom:1px solid var(--line);
+  background:rgba(244,245,247,.86);backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px)}
+.toolbar-in{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:11px 0}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;cursor:pointer;
+  border:1px solid var(--line);background:var(--card);color:var(--muted);font:inherit;font-size:13.5px;
+  transition:background .18s,color .18s,border-color .18s}
+.chip b{font-weight:600;font-size:12px;font-variant-numeric:tabular-nums;opacity:.7}
+.chip:hover{border-color:#cfd5de;color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip[aria-pressed="true"] b{color:#fff}
+.search{position:relative;flex:1 1 200px;max-width:300px}
+.search input{width:100%;height:38px;padding:0 14px 0 34px;border-radius:999px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink);font:inherit;font-size:14px;outline:none;transition:border-color .18s,box-shadow .18s}
+.search input::placeholder{color:#9aa2ae}
+.search input:focus{border-color:#b9c2d0;box-shadow:0 0 0 3px rgba(20,22,26,.07)}
+.search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--muted);pointer-events:none}
 
-        .store-name {
-            font-size: 18px;
-            font-weight: bold;
-            color: #007AFF;
-            margin-bottom: 5px;
-        }
+/* ---------- brand sections ---------- */
+.brand{padding:32px 0 4px;scroll-margin-top:76px}
+.b-lining{--accent:#e1251b}
+.b-qiaodan{--accent:#171a20}
+.b-skechers{--accent:#123c7a}
+.brand-head{display:flex;align-items:center;gap:9px;margin-bottom:16px}
+.brand-head .bar{width:13px;height:13px;border-radius:4px;background:var(--accent);flex:none}
+.brand-head h2{margin:0;font-size:19px;font-weight:700;letter-spacing:.01em}
+.count{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
 
-        .category-title {
-            font-size: 20px;
-            font-weight: 700;
-            letter-spacing: 1px;
-            color: white;
-            background: linear-gradient(135deg, #007AFF, #0044CC);
-            padding: 16px;
-            margin: 30px auto 20px;
-            border-radius: 8px;
-            max-width: 340px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
-        }
+/* ---------- grid + card ---------- */
+.grid{display:grid;grid-template-columns:1fr;gap:18px}
+@media (min-width:860px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+@media (hover:hover){
+  .card:hover{transform:translateY(-3px);border-color:#d7dbe2;box-shadow:0 2px 4px rgba(16,24,40,.06),0 20px 42px -24px rgba(16,24,40,.5)}
+  .card:hover .thumb img{transform:scale(1.035)}
+  .card:hover .thumb.logo img{transform:scale(1.06)}
+}
+.thumb{position:relative;flex:none;aspect-ratio:16/9;overflow:hidden;background-color:#eceef2;
+  background-position:center;background-size:cover;background-repeat:no-repeat}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;
+  transition:opacity .45s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.thumb img.loaded{opacity:1}
+.shade{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(8,10,14,.32) 0%,rgba(8,10,14,.03) 40%,rgba(8,10,14,0) 65%,rgba(8,10,14,.10) 100%)}
+.pill{position:absolute;z-index:2;top:11px;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:600;line-height:1.5}
+.pill.region{left:11px;background:rgba(255,255,255,.9);color:#1a1d22;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.pill.brand{right:11px;background:var(--accent);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.22)}
 
-        /* 新增：响应式媒体查询 */
-        @media (max-width: 480px) {
-            .card {
-                padding: 15px;
-            }
+/* 品牌 logo 占位卡 */
+.thumb.logo{display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(120% 130% at 50% 38%,#ffffff 0%,#eef0f4 72%,#e9ebf0 100%)}
+.thumb.logo img{position:static;width:auto;height:auto;max-width:58%;max-height:56%;object-fit:contain}
+.thumb.logo .pill.brand{background:#fff;color:var(--accent);border:1px solid var(--line);box-shadow:0 1px 3px rgba(0,0,0,.10)}
+.thumb.logo .pill.region{background:rgba(255,255,255,.86)}
+.logo-note{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-size:11px;color:#8b929e;letter-spacing:.04em}
 
-            .store-name {
-            }
+.body{display:flex;flex-direction:column;gap:8px;flex:1;padding:15px 18px 16px}
+.name{margin:0;font-size:17.5px;font-weight:650;line-height:1.35;letter-spacing:-.01em}
+.addr{display:flex;gap:7px;align-items:flex-start;margin:0;color:var(--muted);font-size:13.5px;line-height:1.5}
+.addr svg{flex:none;width:14px;height:14px;margin-top:2px;opacity:.8}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  margin-top:auto;padding-top:11px;border-top:1px dashed var(--line)}
+.tel{font-size:16px;font-weight:650;text-decoration:none;color:var(--ink);letter-spacing:.03em;font-variant-numeric:tabular-nums}
+.tel.none{font-size:13.5px;font-weight:500;color:#9aa2ae;letter-spacing:0}
+.acts{display:flex;gap:7px}
+.act{display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 13px;border-radius:9px;font-size:13px;
+  font-weight:500;text-decoration:none;border:1px solid var(--line);background:var(--card);color:var(--ink);
+  transition:background .18s,border-color .18s,color .18s}
+.act svg{width:13px;height:13px}
+.act:hover{border-color:#c8ced8;background:#f6f7f9}
+.act.primary{background:var(--ink);border-color:var(--ink);color:#fff}
+.act.primary:hover{background:#000;border-color:#000;color:#fff}
 
-            .category-title {
-            }
-        }
+/* ---------- misc ---------- */
+.empty{display:none;padding:64px 0;text-align:center;color:var(--muted);font-size:14px}
+.empty.show{display:block}
+footer{margin-top:36px;padding:24px 0 44px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:12.5px;line-height:1.9}
+footer a{color:var(--ink);text-decoration:none;font-variant-numeric:tabular-nums}
+#top{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;align-items:center;justify-content:center;
+  width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.92);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 8px 20px -10px rgba(16,24,40,.6);
+  color:var(--ink);cursor:pointer;opacity:0;pointer-events:none;transform:translateY(6px);transition:.25s}
+#top.show{opacity:1;pointer-events:auto;transform:none}
+#top svg{width:18px;height:18px}
 
-        .card {
-            background: white;
-            border-radius: 12px;
-            padding: 20px;
-            margin: 20px auto;
-            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
-            max-width: 550px;
-            width: 85%;
-            text-align: left;
-            transition: transform 0.2s ease-in-out;
-            /* 新增：加载动画 */
-            opacity: 0;
-            animation: fadeIn 0.5s ease-in forwards;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
-        }
-
-        /* 修改：导航栏渐变背景 */
-        .nav-bar {
-            display: flex;
-            justify-content: center;
-            gap: 8px;
-            background: linear-gradient(135deg, #007AFF, #0060CC);
-            padding: 10px;
-            position: fixed;
-            top: 0;
-            width: 100%;
-            z-index: 1000;
-            transition: top 0.3s; /* 为自动隐藏添加过渡 */
-        }
-
-        .nav-item {
-            background: rgba(255, 255, 255, 0.2);
-            padding: 5px 12px;
-            border-radius: 4px;
-        }
-
-        .nav-bar a {
-            color: white;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 16px;
-        }
-
-        /* 修改：使用Font Awesome图标 */
-        .top-button {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            width: 50px;
-            height: 50px;
-            background: #007AFF;
-            color: white;
-            border-radius: 50%;
-            text-align: center;
-            line-height: 50px;
-            font-size: 24px;
-            cursor: pointer;
-            display: none;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .office-card {
-            font-size: 18px;
-            font-weight: bold;
-            color: black;
-            text-align: center;
-            margin-top: 90px;
-            padding: 15px;
-            background: white;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-            border-radius: 8px;
-            max-width: 400px;
-            width: 90%; /* 自适应屏幕宽度 */
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .category-title {
-        }
-
-        /* 新增：图片悬停效果 */
-        .store-image {
-            width: 100%;
-            max-height: 180px;
-            object-fit: cover;
-            border-radius: 8px;
-            margin-bottom: 12px;
-            transition: transform 0.3s;
-        }
-
-            .store-image:hover {
-                transform: scale(1.02);
-            }
-    </style>
-
-    <script>// 原有返回顶部逻辑
-        window.onscroll = function () {
-            let button = document.getElementById("topBtn");
-            if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
-                button.style.display = "flex"; // 改为flex布局
-            } else {
-                button.style.display = "none";
-            }
-        };
-
-        function scrollToTop() {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        // 新增：导航栏自动隐藏
-        let lastScroll = 0;
-        window.addEventListener("scroll", () => {
-            const currentScroll = window.pageYOffset;
-            const navBar = document.querySelector(".nav-bar");
-            if (currentScroll > lastScroll && currentScroll > 100) {
-                navBar.style.top = "-60px";
-            } else {
-                navBar.style.top = "0";
-            }
-            lastScroll = currentScroll;
-        });</script>
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0e1014;--card:#161a20;--ink:#eef1f5;--muted:#98a1ae;--line:#252b34;
+    --shadow:0 1px 2px rgba(0,0,0,.5),0 12px 30px -20px rgba(0,0,0,.9)}
+  .toolbar{background:rgba(14,16,20,.86)}
+  .chip[aria-pressed="true"]{background:#eef1f5;border-color:#eef1f5;color:#0e1014}
+  .chip[aria-pressed="true"] b{color:#0e1014}
+  .act{background:#161a20}
+  .act:hover{background:#1d222a;border-color:#374050}
+  .act.primary{background:#eef1f5;border-color:#eef1f5;color:#0e1014}
+  .act.primary:hover{background:#fff;border-color:#fff;color:#000}
+  #top{background:rgba(22,26,32,.94)}
+  .thumb{background-color:#1b1f26}
+  .pill.region{background:rgba(20,24,30,.85);color:#eef1f5}
+  .b-qiaodan{--accent:#e6e9ee}
+  .b-qiaodan .pill.brand{color:#0e1014}
+  .thumb.logo{background:radial-gradient(120% 130% at 50% 38%,#1d222a 0%,#14181e 75%,#101419 100%)}
+  .thumb.logo .pill.brand{background:#1b2027;border-color:#2c333d}
+  .thumb.logo .pill.region{background:rgba(20,24,30,.85)}
+  .logo-note{color:#8f98a5}
+}
+@media (max-width:520px){
+  .hero{padding:38px 0 18px}
+  .body{padding:14px 15px 15px}
+  .name{font-size:16.5px}
+  .stat{padding:7px 13px}
+  .toolbar-in{gap:9px;padding:9px 0}
+  .chips{flex-wrap:nowrap;overflow-x:auto;gap:7px;padding-bottom:2px;width:100%;scrollbar-width:none;-ms-overflow-style:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;padding:6px 13px;font-size:13px}
+  .search{max-width:none;flex:1 1 100%}
+  .search input{height:36px;font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
 </head>
 <body>
 
-    <div class="nav-bar">
-        <a class="nav-item" href="#lining">李宁</a>
-        <a class="nav-item" href="#qiaodan">中国乔丹</a>
-        <a class="nav-item" href="#skechers">斯凯奇</a>
+<div class="wrap">
+  <header class="hero">
+    <p class="eyebrow">Liyuan Sports · Store Directory</p>
+    <h1>力源体育门店信息</h1>
+    <p class="lede">李宁、中国乔丹、斯凯奇授权门店地址与电话，覆盖福山区、开发区、牟平区，点击号码即可直接拨打。</p>
+    <div class="stats">
+      <span class="stat"><b>9</b> 家门店</span>
+      <span class="stat"><b>3</b> 个品牌</span>
+      <span class="stat"><b>4</b> 家可直接拨打</span>
+      <span class="stat office">办公室 <a href="tel:05356331444">0535 6331444</a></span>
     </div>
+  </header>
+</div>
 
-    <!-- 修改：电话添加点击拨号 -->
-    <div class="card office-card">
-        办公室电话：<a href="tel:05356331444" style="color: inherit;">0535 6331444</a>
+<div class="toolbar">
+  <div class="wrap toolbar-in">
+    <div class="chips" role="group" aria-label="按品牌筛选">
+      <button class="chip" type="button" data-filter="all" aria-pressed="true">全部 <b>9</b></button>
+          <button class="chip" type="button" data-filter="lining" aria-pressed="false">李宁 <b>7</b></button>
+          <button class="chip" type="button" data-filter="qiaodan" aria-pressed="false">中国乔丹 <b>1</b></button>
+          <button class="chip" type="button" data-filter="skechers" aria-pressed="false">斯凯奇 <b>1</b></button>
     </div>
-
-    <div class="container">
-        <!-- 李宁门店列表 -->
-        <div id="lining" class="category-title">李宁</div>
-        <!-- 李宁标题 -->
-        <div class="card store-card">
-            <img class="store-image" src="images/lining01.jpg" alt="李宁 1 号店" loading="lazy">
-            <div class="store-name">李宁（福海路店）</div>
-            <div class="store-address">
-                地址：福山区福海路与崇文街交汇处西南
-            </div>
-            <div class="store-phone">
-                电话：<a href="tel:05356331444">0535 6364566</a>
-            </div>
-        </div>
-        <div class="card store-card">
-            <img class="store-image" src="images/lining02.jpg" alt="李宁 2 号店" loading="lazy">
-            <div class="store-name">李宁（万科广场店）</div>
-            <div class="store-address">
-                地址：福山区福海路万科广场1楼
-            </div>
-            <div class="store-phone">电话：暂无</div>
-        </div>
-        <div class="card store-card">
-            <img class="store-image" src="images/lining03.jpg" alt="李宁 3 号店" loading="lazy">
-            <div class="store-name">李宁（商业街店）</div>
-            <div class="store-address">
-                地址：福山区商业街蓝白餐厅南侧
-            </div>
-            <div class="store-phone">
-                电话：<a href="tel:05356330899">0535 6330899</a>
-            </div>
-        </div>
-        <div class="card store-card">
-            <img class="store-image" src="images/lining1.jpg" alt="李宁 4 号店" loading="lazy">
-            <div class="store-name">李宁（衡山路大润发店）</div>
-            <div class="store-address">
-                地址：开发区衡山路大润发1楼近东门处
-            </div>
-            <div class="store-phone">
-                电话：<a href="tel:05356386063">0535 6386063</a>
-            </div>
-        </div>
-        <div class="card store-card">
-            <img class="store-image" src="images/lining05.jpg" alt="李宁 5 号店" loading="lazy">
-            <div class="store-name">李宁（通海路店）</div>
-            <div class="store-address">
-                地址：牟平区通海路与宁海大街交汇处西南
-            </div>
-            <div class="store-phone">
-                电话：<a href="tel:05354680579">0535 4680579</a>
-            </div>
-        </div>
-        <div class="card store-card">
-            <img class="store-image" src="images/lining06.jpg" alt="李宁 6 号店" loading="lazy">
-            <div class="store-name">李宁（振华商厦店）</div>
-            <div class="store-address">
-                地址：牟平区通海路振华商厦5楼
-            </div>
-            <div class="store-phone">电话：暂无</div>
-        </div>
-        <div class="card store-card">
-            <img class="store-image" src="images/lining07.jpg" alt="李宁 7 号店" loading="lazy">
-            <div class="store-name">李宁（文兴路北店）</div>
-            <div class="store-address">
-                地址：牟平区文兴路北
-            </div>
-            <div class="store-phone">
-                电话：暂无
-            </div>
-        </div>
-
-        <!-- 中国乔丹门店 -->
-        <div id="qiaodan" class="category-title">中国乔丹</div>
-        <!-- 乔丹标题 -->
-        <div class="card store-card">
-            <img class="store-image" src="images/qiaodan1.jpg" alt="中国乔丹 1 号店" loading="lazy">
-            <div class="store-name">中国乔丹（大润发店）</div>
-            <div class="store-address">
-                地址：开发区衡山路大润发1楼中厅
-            </div>
-            <div class="store-phone">电话：暂无</div>
-        </div>
-
-        <!-- 斯凯奇门店 -->
-        <div id="skechers" class="category-title">斯凯奇</div>
-        <!-- 斯凯奇标题 -->
-        <div class="card store-card">
-            <img class="store-image" src="images/skechers01.jpg" alt="斯凯奇 1 号店" loading="lazy">
-            <div class="store-name">斯凯奇（衡山路大润发店）</div>
-            <div class="store-address">
-                地址：开发区衡山路大润发1楼中厅
-            </div>
-            <div class="store-phone">电话：暂无</div>
-        </div>
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="搜索门店或地址" autocomplete="off" aria-label="搜索门店或地址">
     </div>
+  </div>
+</div>
 
-    <!-- 修改：使用Font Awesome图标 -->
-    <div id="topBtn" class="top-button" onclick="scrollToTop()">
-        <i class="fas fa-chevron-up"></i>
-    </div>
+<main class="wrap">
+    <section class="brand b-lining" id="lining">
+      <div class="brand-head">
+        <span class="bar"></span>
+        <h2>李宁</h2>
+        <span class="count">7 家</span>
+      </div>
+      <div class="grid">
+      <article class="card" data-brand="lining" data-text="李宁（福海路店） 福山区福海路与崇文街交汇处西南 0535 6364566">
+        <div class="thumb" style="background-image:url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABMNDhEODBMRDxEVFBMXHTAfHRoaHToqLCMwRT1JR0Q9Q0FMVm1dTFFoUkFDX4JgaHF1e3x7SlyGkIV3j214e3b/2wBDARQVFR0ZHTgfHzh2T0NPdnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnb/wAARCAAOABgDASIAAhEBAxEB/8QAGQAAAgMBAAAAAAAAAAAAAAAAAAMBAgQF/8QAIxAAAgIBAwMFAAAAAAAAAAAAAQIDEQAEEjEFIVETQXGRof/EABYBAQEBAAAAAAAAAAAAAAAAAAIAAf/EABoRAQEAAgMAAAAAAAAAAAAAAAEAAhEhMUH/2gAMAwEAAhEDEQA/AJ1HVW2SCCPaw4e7ofHnOUTqp5hIY5XN3uYV+nKaLqTtIERFs8kk9/rNWsjkaFnCxkn3YmxjyyXqgCXrhOdIylClizvHYjnseMMW3Ui+iIgT0mqiLJB84YOfbXV//9k=')">
+          <span class="pill region">福山区</span>
+          <span class="pill brand">李宁</span>
+          <img src="images/lining-fuhai.webp" srcset="images/lining-fuhai-560.webp 560w, images/lining-fuhai.webp 1000w" sizes="(min-width:1180px) 559px, (min-width:860px) calc(50vw - 31px), calc(100vw - 40px)" alt="李宁（福海路店）门店实拍" width="1000" height="563" loading="eager" fetchpriority="high" decoding="async" onload="this.classList.add('loaded')">
+          <span class="shade"></span>
+        </div>
+        <div class="body">
+          <h3 class="name">李宁（福海路店）</h3>
+          <p class="addr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>福山区福海路与崇文街交汇处西南</span></p>
+          <div class="foot">
+            <a class="tel" href="tel:05356364566">0535 6364566</a>
+        <div class="acts">
+          <a class="act primary" href="tel:05356364566" aria-label="拨打李宁（福海路店）电话"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>拨号</a>
+          <a class="act" href="https://uri.amap.com/search?keyword=%E6%9D%8E%E5%AE%81%EF%BC%88%E7%A6%8F%E6%B5%B7%E8%B7%AF%E5%BA%97%EF%BC%89%20%E7%A6%8F%E5%B1%B1%E5%8C%BA%E7%A6%8F%E6%B5%B7%E8%B7%AF%E4%B8%8E%E5%B4%87%E6%96%87%E8%A1%97%E4%BA%A4%E6%B1%87%E5%A4%84%E8%A5%BF%E5%8D%97&amp;city=%E7%83%9F%E5%8F%B0" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 19-9-9 19-2-8-8-2Z"/></svg>地图</a>
+        </div>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-brand="lining" data-text="李宁（万科广场店） 福山区福海路万科广场 1 楼 ">
+        <div class="thumb" style="background-image:url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD//gAQTGF2YzU5LjE1LjEwMgD/2wBDABMNDhEODBMRDxEVFBMXHTAfHRoaHToqLCMwRT1JR0Q9Q0FMVm1dTFFoUkFDX4JgaHF1e3x7SlyGkIV3j214e3b/2wBDARQVFR0ZHTgfHzh2T0NPdnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnb/wAARCAAOABgDASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAAMEAv/EACQQAAIBAwMDBQAAAAAAAAAAAAECEQADEgQhMQUicTIzQaHB/8QAFQEBAQAAAAAAAAAAAAAAAAAAAQL/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwCO31ck91vITE4nmql6rpivDhp4Wf0UnQaS5uVchiSfcMQedoqu5oQ9xmLYEk+nf4qSal5XxylQ3GWw+qKw+ktvctsWeVEefNFIf//Z')">
+          <span class="pill region">福山区</span>
+          <span class="pill brand">李宁</span>
+          <img src="images/lining-wanke.webp" srcset="images/lining-wanke-560.webp 560w, images/lining-wanke.webp 1000w" sizes="(min-width:1180px) 559px, (min-width:860px) calc(50vw - 31px), calc(100vw - 40px)" alt="李宁（万科广场店）门店实拍" width="1000" height="563" loading="eager" fetchpriority="high" decoding="async" onload="this.classList.add('loaded')">
+          <span class="shade"></span>
+        </div>
+        <div class="body">
+          <h3 class="name">李宁（万科广场店）</h3>
+          <p class="addr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>福山区福海路万科广场 1 楼</span></p>
+          <div class="foot">
+            <span class="tel none">暂无电话</span>
+        <div class="acts">
+          <a class="act" href="https://uri.amap.com/search?keyword=%E6%9D%8E%E5%AE%81%EF%BC%88%E4%B8%87%E7%A7%91%E5%B9%BF%E5%9C%BA%E5%BA%97%EF%BC%89%20%E7%A6%8F%E5%B1%B1%E5%8C%BA%E7%A6%8F%E6%B5%B7%E8%B7%AF%E4%B8%87%E7%A7%91%E5%B9%BF%E5%9C%BA%201%20%E6%A5%BC&amp;city=%E7%83%9F%E5%8F%B0" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 19-9-9 19-2-8-8-2Z"/></svg>地图</a>
+        </div>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-brand="lining" data-text="李宁（商业街店） 福山区商业街蓝白餐厅南侧 0535 6330899">
+        <div class="thumb" style="background-image:url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABMNDhEODBMRDxEVFBMXHTAfHRoaHToqLCMwRT1JR0Q9Q0FMVm1dTFFoUkFDX4JgaHF1e3x7SlyGkIV3j214e3b/2wBDARQVFR0ZHTgfHzh2T0NPdnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnb/wAARCAAOABgDASIAAhEBAxEB/8QAGQAAAgMBAAAAAAAAAAAAAAAAAAQBAgMF/8QAIRAAAgIDAAEFAQAAAAAAAAAAAQIDBAARIQUSIjFBYXH/xAAVAQEBAAAAAAAAAAAAAAAAAAABAP/EABgRAQEBAQEAAAAAAAAAAAAAAAEAEQIh/9oADAMBAAIRAxEAPwC9Hydda4WViZCSfchbmMt5CAKOhT+wN3OKQlSFJEBOmHNfOb2JTdhQuzRkKero/eWy+u037q7aWkqsN6OwVG/5hiLNphVB9Qc9JGunDHoSC//Z')">
+          <span class="pill region">福山区</span>
+          <span class="pill brand">李宁</span>
+          <img src="images/lining-shangyejie.webp" srcset="images/lining-shangyejie-560.webp 560w, images/lining-shangyejie.webp 1000w" sizes="(min-width:1180px) 559px, (min-width:860px) calc(50vw - 31px), calc(100vw - 40px)" alt="李宁（商业街店）门店实拍" width="1000" height="563" loading="lazy" fetchpriority="low" decoding="async" onload="this.classList.add('loaded')">
+          <span class="shade"></span>
+        </div>
+        <div class="body">
+          <h3 class="name">李宁（商业街店）</h3>
+          <p class="addr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>福山区商业街蓝白餐厅南侧</span></p>
+          <div class="foot">
+            <a class="tel" href="tel:05356330899">0535 6330899</a>
+        <div class="acts">
+          <a class="act primary" href="tel:05356330899" aria-label="拨打李宁（商业街店）电话"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>拨号</a>
+          <a class="act" href="https://uri.amap.com/search?keyword=%E6%9D%8E%E5%AE%81%EF%BC%88%E5%95%86%E4%B8%9A%E8%A1%97%E5%BA%97%EF%BC%89%20%E7%A6%8F%E5%B1%B1%E5%8C%BA%E5%95%86%E4%B8%9A%E8%A1%97%E8%93%9D%E7%99%BD%E9%A4%90%E5%8E%85%E5%8D%97%E4%BE%A7&amp;city=%E7%83%9F%E5%8F%B0" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 19-9-9 19-2-8-8-2Z"/></svg>地图</a>
+        </div>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-brand="lining" data-text="李宁（衡山路大润发店） 开发区衡山路大润发 1 楼近东门处 0535 6386063">
+        <div class="thumb logo">
+          <span class="pill region">开发区</span>
+          <span class="pill brand">李宁</span>
+          <img src="images/lining-logo.webp" alt="李宁品牌标识" loading="lazy" decoding="async" onload="this.classList.add('loaded')">
+          <span class="logo-note">门店实拍暂缺</span>
+        </div>
+        <div class="body">
+          <h3 class="name">李宁（衡山路大润发店）</h3>
+          <p class="addr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>开发区衡山路大润发 1 楼近东门处</span></p>
+          <div class="foot">
+            <a class="tel" href="tel:05356386063">0535 6386063</a>
+        <div class="acts">
+          <a class="act primary" href="tel:05356386063" aria-label="拨打李宁（衡山路大润发店）电话"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>拨号</a>
+          <a class="act" href="https://uri.amap.com/search?keyword=%E6%9D%8E%E5%AE%81%EF%BC%88%E8%A1%A1%E5%B1%B1%E8%B7%AF%E5%A4%A7%E6%B6%A6%E5%8F%91%E5%BA%97%EF%BC%89%20%E5%BC%80%E5%8F%91%E5%8C%BA%E8%A1%A1%E5%B1%B1%E8%B7%AF%E5%A4%A7%E6%B6%A6%E5%8F%91%201%20%E6%A5%BC%E8%BF%91%E4%B8%9C%E9%97%A8%E5%A4%84&amp;city=%E7%83%9F%E5%8F%B0" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 19-9-9 19-2-8-8-2Z"/></svg>地图</a>
+        </div>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-brand="lining" data-text="李宁（通海路店） 牟平区通海路与宁海大街交汇处西南 0535 4680579">
+        <div class="thumb" style="background-image:url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABMNDhEODBMRDxEVFBMXHTAfHRoaHToqLCMwRT1JR0Q9Q0FMVm1dTFFoUkFDX4JgaHF1e3x7SlyGkIV3j214e3b/2wBDARQVFR0ZHTgfHzh2T0NPdnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnb/wAARCAAOABgDASIAAhEBAxEB/8QAGAAAAwEBAAAAAAAAAAAAAAAAAAIEAQP/xAAlEAACAQMCBQUAAAAAAAAAAAABEQIAAwQFEhQVITFRIlJhgcH/xAAWAQEBAQAAAAAAAAAAAAAAAAACAAH/xAAZEQADAAMAAAAAAAAAAAAAAAAAARECElH/2gAMAwEAAhEDEQA/AJrXEDe8iwkyQY9+iNIRlmZWTYD8qm5eoygLqEgio/LrZaeTJxvGI6ekBheKMFtl0q02zOWZa4rJhK332w2s+PqiuA08zkVeMH7Av2ipoys//9k=')">
+          <span class="pill region">牟平区</span>
+          <span class="pill brand">李宁</span>
+          <img src="images/lining-tonghai.webp" srcset="images/lining-tonghai-560.webp 560w, images/lining-tonghai.webp 1000w" sizes="(min-width:1180px) 559px, (min-width:860px) calc(50vw - 31px), calc(100vw - 40px)" alt="李宁（通海路店）门店实拍" width="1000" height="563" loading="lazy" fetchpriority="low" decoding="async" onload="this.classList.add('loaded')">
+          <span class="shade"></span>
+        </div>
+        <div class="body">
+          <h3 class="name">李宁（通海路店）</h3>
+          <p class="addr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>牟平区通海路与宁海大街交汇处西南</span></p>
+          <div class="foot">
+            <a class="tel" href="tel:05354680579">0535 4680579</a>
+        <div class="acts">
+          <a class="act primary" href="tel:05354680579" aria-label="拨打李宁（通海路店）电话"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>拨号</a>
+          <a class="act" href="https://uri.amap.com/search?keyword=%E6%9D%8E%E5%AE%81%EF%BC%88%E9%80%9A%E6%B5%B7%E8%B7%AF%E5%BA%97%EF%BC%89%20%E7%89%9F%E5%B9%B3%E5%8C%BA%E9%80%9A%E6%B5%B7%E8%B7%AF%E4%B8%8E%E5%AE%81%E6%B5%B7%E5%A4%A7%E8%A1%97%E4%BA%A4%E6%B1%87%E5%A4%84%E8%A5%BF%E5%8D%97&amp;city=%E7%83%9F%E5%8F%B0" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 19-9-9 19-2-8-8-2Z"/></svg>地图</a>
+        </div>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-brand="lining" data-text="李宁（振华商厦店） 牟平区通海路振华商厦 5 楼 ">
+        <div class="thumb" style="background-image:url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD//gAQTGF2YzU5LjE1LjEwMgD/2wBDABMNDhEODBMRDxEVFBMXHTAfHRoaHToqLCMwRT1JR0Q9Q0FMVm1dTFFoUkFDX4JgaHF1e3x7SlyGkIV3j214e3b/2wBDARQVFR0ZHTgfHzh2T0NPdnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnb/wAARCAAOABgDASIAAhEBAxEB/8QAGAAAAgMAAAAAAAAAAAAAAAAAAAUCAwT/xAAjEAACAgEDAwUAAAAAAAAAAAABAgMRAAQSIROB4QUiIzFR/8QAFQEBAQAAAAAAAAAAAAAAAAAAAQD/xAAWEQEBAQAAAAAAAAAAAAAAAAAAAQL/2gAMAwEAAhEDEQA/AF+njmlomcURdM9HuPOXxxvIH4gbpHgSMWHPfJy6KKcKoFG7ZibY982ww6VdMsfSLMvBYn78YEtPpUks4T4lVvduj5FG+BhjAaeOMHYi3usUK2j8wyMza//Z')">
+          <span class="pill region">牟平区</span>
+          <span class="pill brand">李宁</span>
+          <img src="images/lining-zhenhua.webp" srcset="images/lining-zhenhua-560.webp 560w, images/lining-zhenhua.webp 1000w" sizes="(min-width:1180px) 559px, (min-width:860px) calc(50vw - 31px), calc(100vw - 40px)" alt="李宁（振华商厦店）门店实拍" width="1000" height="563" loading="lazy" fetchpriority="low" decoding="async" onload="this.classList.add('loaded')">
+          <span class="shade"></span>
+        </div>
+        <div class="body">
+          <h3 class="name">李宁（振华商厦店）</h3>
+          <p class="addr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>牟平区通海路振华商厦 5 楼</span></p>
+          <div class="foot">
+            <span class="tel none">暂无电话</span>
+        <div class="acts">
+          <a class="act" href="https://uri.amap.com/search?keyword=%E6%9D%8E%E5%AE%81%EF%BC%88%E6%8C%AF%E5%8D%8E%E5%95%86%E5%8E%A6%E5%BA%97%EF%BC%89%20%E7%89%9F%E5%B9%B3%E5%8C%BA%E9%80%9A%E6%B5%B7%E8%B7%AF%E6%8C%AF%E5%8D%8E%E5%95%86%E5%8E%A6%205%20%E6%A5%BC&amp;city=%E7%83%9F%E5%8F%B0" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 19-9-9 19-2-8-8-2Z"/></svg>地图</a>
+        </div>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-brand="lining" data-text="李宁（文兴路北店） 牟平区文兴路北 ">
+        <div class="thumb" style="background-image:url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD//gAQTGF2YzU5LjE1LjEwMgD/2wBDABMNDhEODBMRDxEVFBMXHTAfHRoaHToqLCMwRT1JR0Q9Q0FMVm1dTFFoUkFDX4JgaHF1e3x7SlyGkIV3j214e3b/2wBDARQVFR0ZHTgfHzh2T0NPdnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnb/wAARCAAOABgDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAABQAE/8QAHxAAAgEDBQEAAAAAAAAAAAAAAQIDAAQRBRIhIjFB/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAP/xAAZEQADAQEBAAAAAAAAAAAAAAAAAQIhERL/2gAMAwEAAhEDEQA/AHdUKtchSAdqijmyH4hUrms+q3EkiCfcVce44yBWCSSdracLM6SRFewYn4SaBYMTLGsZ6L6BVQ2nTyXNpM0sjvhcjcfoqqd+u4ykKWtR/9k=')">
+          <span class="pill region">牟平区</span>
+          <span class="pill brand">李宁</span>
+          <img src="images/lining-wenxing.webp" srcset="images/lining-wenxing-560.webp 560w, images/lining-wenxing.webp 1000w" sizes="(min-width:1180px) 559px, (min-width:860px) calc(50vw - 31px), calc(100vw - 40px)" alt="李宁（文兴路北店）门店实拍" width="1000" height="563" loading="lazy" fetchpriority="low" decoding="async" onload="this.classList.add('loaded')">
+          <span class="shade"></span>
+        </div>
+        <div class="body">
+          <h3 class="name">李宁（文兴路北店）</h3>
+          <p class="addr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>牟平区文兴路北</span></p>
+          <div class="foot">
+            <span class="tel none">暂无电话</span>
+        <div class="acts">
+          <a class="act" href="https://uri.amap.com/search?keyword=%E6%9D%8E%E5%AE%81%EF%BC%88%E6%96%87%E5%85%B4%E8%B7%AF%E5%8C%97%E5%BA%97%EF%BC%89%20%E7%89%9F%E5%B9%B3%E5%8C%BA%E6%96%87%E5%85%B4%E8%B7%AF%E5%8C%97&amp;city=%E7%83%9F%E5%8F%B0" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 19-9-9 19-2-8-8-2Z"/></svg>地图</a>
+        </div>
+          </div>
+        </div>
+      </article>
+      </div>
+    </section>
+
+    <section class="brand b-qiaodan" id="qiaodan">
+      <div class="brand-head">
+        <span class="bar"></span>
+        <h2>中国乔丹</h2>
+        <span class="count">1 家</span>
+      </div>
+      <div class="grid">
+      <article class="card" data-brand="qiaodan" data-text="中国乔丹（大润发店） 开发区衡山路大润发 1 楼中厅 ">
+        <div class="thumb logo">
+          <span class="pill region">开发区</span>
+          <span class="pill brand">中国乔丹</span>
+          <img src="images/qiaodan-logo.webp" alt="中国乔丹品牌标识" loading="lazy" decoding="async" onload="this.classList.add('loaded')">
+          <span class="logo-note">门店实拍暂缺</span>
+        </div>
+        <div class="body">
+          <h3 class="name">中国乔丹（大润发店）</h3>
+          <p class="addr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>开发区衡山路大润发 1 楼中厅</span></p>
+          <div class="foot">
+            <span class="tel none">暂无电话</span>
+        <div class="acts">
+          <a class="act" href="https://uri.amap.com/search?keyword=%E4%B8%AD%E5%9B%BD%E4%B9%94%E4%B8%B9%EF%BC%88%E5%A4%A7%E6%B6%A6%E5%8F%91%E5%BA%97%EF%BC%89%20%E5%BC%80%E5%8F%91%E5%8C%BA%E8%A1%A1%E5%B1%B1%E8%B7%AF%E5%A4%A7%E6%B6%A6%E5%8F%91%201%20%E6%A5%BC%E4%B8%AD%E5%8E%85&amp;city=%E7%83%9F%E5%8F%B0" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 19-9-9 19-2-8-8-2Z"/></svg>地图</a>
+        </div>
+          </div>
+        </div>
+      </article>
+      </div>
+    </section>
+
+    <section class="brand b-skechers" id="skechers">
+      <div class="brand-head">
+        <span class="bar"></span>
+        <h2>斯凯奇</h2>
+        <span class="count">1 家</span>
+      </div>
+      <div class="grid">
+      <article class="card" data-brand="skechers" data-text="斯凯奇（衡山路大润发店） 开发区衡山路大润发 1 楼中厅 ">
+        <div class="thumb" style="background-image:url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD//gAQTGF2YzU5LjE1LjEwMgD/2wBDABMNDhEODBMRDxEVFBMXHTAfHRoaHToqLCMwRT1JR0Q9Q0FMVm1dTFFoUkFDX4JgaHF1e3x7SlyGkIV3j214e3b/2wBDARQVFR0ZHTgfHzh2T0NPdnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnb/wAARCAAOABgDASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAAQFA//EACUQAAICAQIEBwAAAAAAAAAAAAECAxEABCEFEnGhEyIxMlFhgf/EABUBAQEAAAAAAAAAAAAAAAAAAAEC/8QAGBEBAQEBAQAAAAAAAAAAAAAAAQACESH/2gAMAwEAAhEDEQA/AIHDtLFqEbxHC0aF7X+5Wg0kkUZWBoQnNuHo79fXvinAIIZNNI8wY1IAK6ZVi0yIGKgEEk024GGtI1B5KRGczhlliiRXp1QnzC/i/rvhmkXCk9/O1qxIrbDFY5f/2Q==')">
+          <span class="pill region">开发区</span>
+          <span class="pill brand">斯凯奇</span>
+          <img src="images/skechers-darunfa.webp" srcset="images/skechers-darunfa-560.webp 560w, images/skechers-darunfa.webp 1000w" sizes="(min-width:1180px) 559px, (min-width:860px) calc(50vw - 31px), calc(100vw - 40px)" alt="斯凯奇（衡山路大润发店）门店实拍" width="1000" height="563" loading="lazy" fetchpriority="low" decoding="async" onload="this.classList.add('loaded')">
+          <span class="shade"></span>
+        </div>
+        <div class="body">
+          <h3 class="name">斯凯奇（衡山路大润发店）</h3>
+          <p class="addr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>开发区衡山路大润发 1 楼中厅</span></p>
+          <div class="foot">
+            <span class="tel none">暂无电话</span>
+        <div class="acts">
+          <a class="act" href="https://uri.amap.com/search?keyword=%E6%96%AF%E5%87%AF%E5%A5%87%EF%BC%88%E8%A1%A1%E5%B1%B1%E8%B7%AF%E5%A4%A7%E6%B6%A6%E5%8F%91%E5%BA%97%EF%BC%89%20%E5%BC%80%E5%8F%91%E5%8C%BA%E8%A1%A1%E5%B1%B1%E8%B7%AF%E5%A4%A7%E6%B6%A6%E5%8F%91%201%20%E6%A5%BC%E4%B8%AD%E5%8E%85&amp;city=%E7%83%9F%E5%8F%B0" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 19-9-9 19-2-8-8-2Z"/></svg>地图</a>
+        </div>
+          </div>
+        </div>
+      </article>
+      </div>
+    </section>
+
+  <p class="empty" id="empty">没有找到匹配的门店，换个关键词试试。</p>
+</main>
+
+<footer>
+  <div class="wrap">
+    力源体育 · 门店信息如有变动，以店内公示为准 · 办公室电话 <a href="tel:05356331444">0535 6331444</a>
+  </div>
+</footer>
+
+<button id="top" type="button" aria-label="返回顶部"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
+
+<script>
+(function () {
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('.brand'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var input = document.getElementById('q');
+  var empty = document.getElementById('empty');
+  var brand = 'all';
+
+  function apply() {
+    var q = (input.value || '').trim().toLowerCase();
+    var shown = 0;
+    var totals = {};
+    cards.forEach(function (c) {
+      var okB = brand === 'all' || c.dataset.brand === brand;
+      var okQ = !q || (c.dataset.text || '').toLowerCase().indexOf(q) > -1;
+      var ok = okB && okQ;
+      c.style.display = ok ? '' : 'none';
+      if (ok) {
+        shown++;
+        var s = c.closest('.brand');
+        if (s) totals[s.id] = (totals[s.id] || 0) + 1;
+      }
+    });
+    sections.forEach(function (s) {
+      s.style.display = totals[s.id] ? '' : 'none';
+    });
+    empty.classList.toggle('show', shown === 0);
+  }
+
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () {
+      brand = c.dataset.filter;
+      chips.forEach(function (x) { x.setAttribute('aria-pressed', String(x === c)); });
+      apply();
+    });
+  });
+
+  var t;
+  input.addEventListener('input', function () {
+    clearTimeout(t);
+    t = setTimeout(apply, 120);
+  });
+
+  var top = document.getElementById('top');
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      top.classList.toggle('show', window.scrollY > 420);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  top.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
 </body>
 </html>
